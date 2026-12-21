@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nesanet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nesanet_db}
+      POSTGRES_USER: ${POSTGRES_USER:-nesanet_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nesanet_dev_password}
+    ports:
+      - "5439:5432"
+    volumes:
+      - nesanet_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nesanet_user} -d ${POSTGRES_DB:-nesanet_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: nesanet-redis
+    restart: unless-stopped
+    ports:
+      - "6389:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nesanet-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8200:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py makemigrations accounts catalog orders delivery notifications store --noinput &&
+             python manage.py migrate --noinput &&
+             python manage.py seed_data &&
+             daphne -b 0.0.0.0 -p 8000 config.asgi:application"
+
+volumes:
+  nesanet_postgres_data:

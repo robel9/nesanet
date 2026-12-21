@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #141413;
+  --muted: #6e6a63;
+  --border: #e6e0d6;
+  --accent: #b87d4b;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
