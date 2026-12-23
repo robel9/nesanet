@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { FALLBACK_PRODUCTS } from "@/lib/fallbackCatalog";
 import { mediaUrl } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "@/components/ProductCard";
@@ -14,7 +15,12 @@ export default function HomePage() {
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
-    apiFetch<{ results: Product[] }>("/products/").then((d) => setProducts(d.results || [])).catch(() => {});
+    apiFetch<{ results: Product[] }>("/products/")
+      .then((d) => {
+        const list = d.results || [];
+        setProducts(list.length > 0 ? list : FALLBACK_PRODUCTS);
+      })
+      .catch(() => setProducts(FALLBACK_PRODUCTS));
   }, []);
 
   const slides = products

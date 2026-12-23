@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from "@/lib/fallbackCatalog";
 import type { Category, Product } from "@/lib/types";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -24,7 +25,10 @@ export default function CategoryPage() {
         setCategory(catData);
         setProducts(prodData.results || []);
       })
-      .catch(() => {})
+      .catch(() => {
+        setCategory(FALLBACK_CATEGORIES.find((c) => c.slug === slug) || null);
+        setProducts(FALLBACK_PRODUCTS.filter((p) => p.category_slug === slug));
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 

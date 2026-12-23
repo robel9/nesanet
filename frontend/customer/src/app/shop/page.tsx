@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from "@/lib/fallbackCatalog";
 import type { Category, Product } from "@/lib/types";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -19,7 +20,9 @@ function ShopContent() {
   const [sort, setSort] = useState(searchParams.get("sort") || "newest");
 
   useEffect(() => {
-    apiFetch<Category[]>("/categories/").then(setCategories).catch(() => {});
+    apiFetch<Category[]>("/categories/")
+      .then((c) => setCategories(c.length ? c : FALLBACK_CATEGORIES))
+      .catch(() => setCategories(FALLBACK_CATEGORIES));
   }, []);
 
   useEffect(() => {
@@ -32,9 +35,16 @@ function ShopContent() {
 
     apiFetch<{ results: Product[] }>(`/products/?${qs.toString()}`)
       .then((data) => setProducts(data.results || []))
-      .catch((err) => {
-        setProducts([]);
-        setError(err.message || "Could not load products.");
+      .catch(() => {
+        let filtered = [...FALLBACK_PRODUCTS];
+        if (category) filtered = filtered.filter((p) => p.category_slug === category);
+        if (search.trim()) {
+          const q = search.trim().toLowerCase();
+          filtered = filtered.filter((p) => p.name.toLowerCase().includes(q));
+        }
+        if (sort === "price_asc") filtered.sort((a, b) => Number(a.effective_price_etb) - Number(b.effective_price_etb));
+        if (sort === "price_desc") filtered.sort((a, b) => Number(b.effective_price_etb) - Number(a.effective_price_etb));
+        setProducts(filtered);
       })
       .finally(() => setLoading(false));
   }, [search, category, sort]);

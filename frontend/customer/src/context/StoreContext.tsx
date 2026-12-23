@@ -2,7 +2,8 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { apiFetch, clearAuthTokens, getAccessToken, setAuthTokens } from "@/lib/api";
-import type { Cart, StoreSettings } from "@/lib/types";
+import { FALLBACK_PRODUCTS, FALLBACK_SETTINGS } from "@/lib/fallbackCatalog";
+import type { Cart, CartItem, StoreSettings } from "@/lib/types";
 
 interface UserInfo {
   id: number;
@@ -76,32 +77,108 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setSourceChannel(window.sessionStorage.getItem("nesanet_source_channel") || "direct");
       }
     }
-    apiFetch<StoreSettings>("/store/settings/").then(setSettings).catch(() => null);
+    apiFetch<StoreSettings>("/store/settings/")
+      .then(setSettings)
+      .catch(() => setSettings(FALLBACK_SETTINGS));
     refreshCart();
     refreshUser();
   }, [refreshCart, refreshUser]);
 
+  const recomputeFallbackCart = (items: CartItem[]): Cart => {
+    const subtotal = items.reduce((sum, i) => sum + Number(i.unit_price_etb) * i.quantity, 0);
+    const total_items = items.reduce((sum, i) => sum + i.quantity, 0);
+    return {
+      id: 1,
+      session_key: "preview",
+      items,
+      subtotal_etb: subtotal.toFixed(2),
+      total_items,
+    };
+  };
+
   const addToCart = async (variantId: number, quantity: number) => {
-    const updated = await apiFetch<Cart>("/cart/items/", {
-      method: "POST",
-      body: JSON.stringify({ variant_id: variantId, quantity }),
-    });
-    setCart(updated);
+    try {
+      const updated = await apiFetch<Cart>("/cart/items/", {
+        method: "POST",
+        body: JSON.stringify({ variant_id: variantId, quantity }),
+      });
+      setCart(updated);
+    } catch (err) {
+      if (err instanceof TypeError) {
+        const prod = FALLBACK_PRODUCTS.find((p) => p.variants?.some((v) => v.id === variantId));
+        const variant = prod?.variants?.find((v) => v.id === variantId);
+        if (!prod || !variant) throw err;
+        const currentItems = [...(cart?.items || [])];
+        const existingIdx = currentItems.findIndex((i) => i.variant === variantId);
+        if (existingIdx >= 0) {
+          const newQty = currentItems[existingIdx].quantity + quantity;
+          currentItems[existingIdx] = {
+            ...currentItems[existingIdx],
+            quantity: newQty,
+            subtotal_etb: (Number(variant.unit_price_etb) * newQty).toFixed(2),
+          };
+        } else {
+          currentItems.push({
+            id: Date.now(),
+            product_id: prod.id,
+            product_name: prod.name,
+            product_slug: prod.slug,
+            variant: variant.id,
+            size: variant.size,
+            color: variant.color,
+            color_hex: variant.color_hex,
+            variant_sku: variant.variant_sku,
+            quantity,
+            unit_price_etb: variant.unit_price_etb,
+            subtotal_etb: (Number(variant.unit_price_etb) * quantity).toFixed(2),
+            available_quantity: variant.available_quantity,
+            image_url: prod.primary_image || "",
+          });
+        }
+        setCart(recomputeFallbackCart(currentItems));
+        return;
+      }
+      throw err;
+    }
   };
 
   const updateCartItem = async (itemId: number, quantity: number) => {
-    const updated = await apiFetch<Cart>(`/cart/items/${itemId}/`, {
-      method: "PATCH",
-      body: JSON.stringify({ quantity }),
-    });
-    setCart(updated);
+    try {
+      const updated = await apiFetch<Cart>(`/cart/items/${itemId}/`, {
+        method: "PATCH",
+        body: JSON.stringify({ quantity }),
+      });
+      setCart(updated);
+    } catch (err) {
+      if (err instanceof TypeError && cart) {
+        const items =
+          quantity <= 0
+            ? cart.items.filter((i) => i.id !== itemId)
+            : cart.items.map((i) =>
+                i.id === itemId
+                  ? { ...i, quantity, subtotal_etb: (Number(i.unit_price_etb) * quantity).toFixed(2) }
+                  : i
+              );
+        setCart(recomputeFallbackCart(items));
+        return;
+      }
+      throw err;
+    }
   };
 
   const removeCartItem = async (itemId: number) => {
-    const updated = await apiFetch<Cart>(`/cart/items/${itemId}/`, {
-      method: "DELETE",
-    });
-    setCart(updated);
+    try {
+      const updated = await apiFetch<Cart>(`/cart/items/${itemId}/`, {
+        method: "DELETE",
+      });
+      setCart(updated);
+    } catch (err) {
+      if (err instanceof TypeError && cart) {
+        setCart(recomputeFallbackCart(cart.items.filter((i) => i.id !== itemId)));
+        return;
+      }
+      throw err;
+    }
   };
 
   const login = async (identifier: string, password: string) => {

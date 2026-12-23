@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Check, Minus, Plus, ShieldCheck, ShoppingBag, Truck, Zap } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { FALLBACK_PRODUCTS } from "@/lib/fallbackCatalog";
 import { formatETB, mediaUrl } from "@/lib/utils";
 import type { Product, ProductVariant } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
@@ -35,7 +36,18 @@ export default function ProductDetailPage() {
           setSelectedColor(firstInStock.color);
         }
       })
-      .catch(() => setProduct(null))
+      .catch(() => {
+        const fb = FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
+        setProduct(fb);
+        if (fb) {
+          setActiveImage(fb.primary_image || fb.images?.[0]?.image_url || "");
+          const firstInStock = fb.variants?.find((v) => v.is_in_stock) || fb.variants?.[0];
+          if (firstInStock) {
+            setSelectedSize(firstInStock.size);
+            setSelectedColor(firstInStock.color);
+          }
+        }
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 

@@ -13,7 +13,19 @@ export function formatETB(value: string | number | null | undefined): string {
 
 export function mediaUrl(path?: string | null): string {
   if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  if (path.startsWith("/products/") || path === "/nitsu-logo.png") return path;
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    if (
+      typeof window !== "undefined" &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1" &&
+      path.includes("localhost:8200/media/products/")
+    ) {
+      const filename = path.split("/media/products/")[1];
+      if (filename) return `/products/${filename}`;
+    }
+    return path;
+  }
   const base = process.env.NEXT_PUBLIC_MEDIA_URL || "http://localhost:8200";
   return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
 }
