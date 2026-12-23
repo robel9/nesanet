@@ -22,7 +22,7 @@ export default function AdminEditProductPage() {
 
   const [newSize, setNewSize] = useState("M");
   const [newColor, setNewColor] = useState("Black");
-  const [newHex, setNewHex] = useState("#141413");
+  const [newHex, setNewHex] = useState("#1e1915");
   const [newQty, setNewQty] = useState(10);
 
   const [msg, setMsg] = useState("");
@@ -106,7 +106,7 @@ export default function AdminEditProductPage() {
   return (
     <AdminShell>
       <div className="max-w-4xl space-y-6">
-        <Link href="/admin/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#68645c]">
+        <Link href="/admin/products" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#706256]">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Products
         </Link>
 
@@ -114,23 +114,23 @@ export default function AdminEditProductPage() {
         {msg && <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">{msg}</div>}
         {err && <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-900">{err}</div>}
 
-        <form onSubmit={handleSaveProduct} className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4">
+        <form onSubmit={handleSaveProduct} className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold mb-1">Product Name</label>
-              <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-3.5 py-2 text-sm" />
+              <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-3.5 py-2 text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Price (ETB)</label>
-              <input type="number" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-3.5 py-2 text-sm" />
+              <input type="number" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-3.5 py-2 text-sm" />
             </div>
             <div>
               <label className="block text-xs font-semibold mb-1">Discount Price (ETB)</label>
-              <input type="number" step="0.01" value={discountPrice} onChange={(e) => setDiscountPrice(e.target.value)} className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-3.5 py-2 text-sm" />
+              <input type="number" step="0.01" value={discountPrice} onChange={(e) => setDiscountPrice(e.target.value)} className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-3.5 py-2 text-sm" />
             </div>
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold mb-1">Description</label>
-              <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-3.5 py-2 text-sm" />
+              <textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-3.5 py-2 text-sm" />
             </div>
           </div>
           <div className="flex flex-wrap gap-5 text-xs font-medium">
@@ -138,14 +138,14 @@ export default function AdminEditProductPage() {
             <label className="flex items-center gap-2"><input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} /> Featured</label>
             <label className="flex items-center gap-2"><input type="checkbox" checked={isNewArrival} onChange={(e) => setIsNewArrival(e.target.checked)} /> New Arrival</label>
           </div>
-          <button type="submit" className="rounded-xl bg-[#161514] px-6 py-2.5 text-xs font-semibold text-white">Save Changes</button>
+          <button type="submit" className="rounded-xl bg-[#231e19] px-6 py-2.5 text-xs font-semibold text-white">Save Changes</button>
         </form>
 
         {/* Images */}
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4">
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#68645c]">Product Images</h2>
-            <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#161514] px-3 py-1.5 text-xs font-semibold cursor-pointer">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#706256]">Product Images</h2>
+            <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#231e19] px-3 py-1.5 text-xs font-semibold cursor-pointer">
               <Upload className="h-3.5 w-3.5" /> Upload Images
               <input type="file" multiple accept="image/*" onChange={handleUploadImages} className="hidden" />
             </label>
@@ -167,15 +167,15 @@ export default function AdminEditProductPage() {
         </div>
 
         {/* Variants */}
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#68645c]">Inventory by Size & Color</h2>
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#706256]">Inventory by Size & Color</h2>
           <div className="space-y-2">
             {product.variants?.map((v: any) => (
-              <div key={v.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#faf8f4] border border-[#e5e1d8] px-4 py-2.5 text-xs">
+              <div key={v.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#faf5ef] border border-[#dfd3c5] px-4 py-2.5 text-xs">
                 <div className="flex items-center gap-3">
                   <span className="h-4 w-4 rounded-full border" style={{ backgroundColor: v.color_hex }} />
                   <strong>{v.size} / {v.color}</strong>
-                  <span className="font-mono text-[#68645c]">{v.variant_sku}</span>
+                  <span className="font-mono text-[#706256]">{v.variant_sku}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span>Reserved: {v.reserved_quantity} · Avail: <strong>{v.available_quantity}</strong></span>
@@ -196,7 +196,7 @@ export default function AdminEditProductPage() {
             <div><label className="block text-[10px] uppercase">Color</label><input required value={newColor} onChange={(e) => setNewColor(e.target.value)} className="w-32 rounded-lg border px-2.5 py-1.5 text-xs" /></div>
             <div><label className="block text-[10px] uppercase">Hex</label><input type="color" value={newHex} onChange={(e) => setNewHex(e.target.value)} className="w-12 h-8 rounded-lg border" /></div>
             <div><label className="block text-[10px] uppercase">Qty</label><input required type="number" min={0} value={newQty} onChange={(e) => setNewQty(Number(e.target.value))} className="w-20 rounded-lg border px-2.5 py-1.5 text-xs" /></div>
-            <button type="submit" className="inline-flex items-center gap-1 rounded-lg bg-[#161514] px-4 py-2 text-xs font-semibold text-white">
+            <button type="submit" className="inline-flex items-center gap-1 rounded-lg bg-[#231e19] px-4 py-2 text-xs font-semibold text-white">
               <Plus className="h-3.5 w-3.5" /> Add Variant
             </button>
           </form>

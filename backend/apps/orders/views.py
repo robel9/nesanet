@@ -23,28 +23,37 @@ from apps.orders.serializers import CartSerializer, OrderCreateSerializer, Order
 
 
 def _get_or_create_cart(request):
-    session_key = request.headers.get("X-Cart-Session") or request.query_params.get("session_key") or ""
+    import uuid
+
+    session_key = (request.headers.get("X-Cart-Session") or request.query_params.get("session_key") or "").strip()
     user = request.user if request.user.is_authenticated else None
 
     if user:
-        cart, _ = Cart.objects.get_or_create(user=user, defaults={"session_key": session_key or f"user-{user.id}"})
-        if session_key and session_key != cart.session_key:
-            guest_cart = Cart.objects.filter(session_key=session_key, user__isnull=True).first()
+        cart = Cart.objects.filter(user=user).order_by("-updated_at").first()
+        guest_cart = (
+            Cart.objects.filter(session_key=session_key, user__isnull=True).first() if session_key else None
+        )
+        if not cart:
             if guest_cart:
-                for gi in guest_cart.items.all():
-                    ci, created = CartItem.objects.get_or_create(
-                        cart=cart, variant=gi.variant, defaults={"product": gi.product, "quantity": gi.quantity}
-                    )
-                    if not created:
-                        ci.quantity += gi.quantity
-                        ci.save()
-                guest_cart.delete()
+                guest_cart.user = user
+                guest_cart.save(update_fields=["user", "updated_at"])
+                return guest_cart
+            return Cart.objects.create(user=user, session_key=f"user-{user.id}-{uuid.uuid4().hex[:8]}")
+
+        if guest_cart and guest_cart.id != cart.id:
+            for gi in guest_cart.items.all():
+                ci, created = CartItem.objects.get_or_create(
+                    cart=cart, variant=gi.variant, defaults={"product": gi.product, "quantity": gi.quantity}
+                )
+                if not created:
+                    ci.quantity += gi.quantity
+                    ci.save()
+            guest_cart.delete()
         return cart
 
-    if not session_key:
-        import uuid
+    if not session_key or Cart.objects.filter(session_key=session_key, user__isnull=False).exists():
         session_key = uuid.uuid4().hex
-    cart, _ = Cart.objects.get_or_create(session_key=session_key)
+    cart, _ = Cart.objects.get_or_create(session_key=session_key, defaults={"user": None})
     return cart
 
 

@@ -56,7 +56,7 @@ export default function AdminRolesPage() {
     <AdminShell>
       <div className="space-y-6">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Super Admin Security</p>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#8d7b67] font-semibold">Super Admin Security</p>
           <h1 className="text-2xl font-bold">Roles & Permission Matrix</h1>
         </div>
 
@@ -68,30 +68,30 @@ export default function AdminRolesPage() {
                 type="button"
                 onClick={() => chooseRole(r)}
                 className={`w-full text-left rounded-2xl border p-4 transition-colors ${
-                  selectedRole?.id === r.id ? "border-[#161514] bg-[#161514] text-white" : "border-[#e5e1d8] bg-white"
+                  selectedRole?.id === r.id ? "border-[#231e19] bg-[#231e19] text-white" : "border-[#dfd3c5] bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm">{r.name}</span>
                   <span className="text-[11px] opacity-80">{r.staff_count} users</span>
                 </div>
-                <p className={`text-xs mt-1 ${selectedRole?.id === r.id ? "text-neutral-300" : "text-[#68645c]"}`}>{r.description}</p>
+                <p className={`text-xs mt-1 ${selectedRole?.id === r.id ? "text-neutral-300" : "text-[#706256]"}`}>{r.description}</p>
               </button>
             ))}
           </div>
 
-          <div className="lg:col-span-8 rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-5">
+          <div className="lg:col-span-8 rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-5">
             {selectedRole && (
               <>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ebe2] pb-4">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="h-5 w-5 text-[#b87d4b]" />
+                    <ShieldCheck className="h-5 w-5 text-[#8d7b67]" />
                     <h2 className="text-lg font-bold">{selectedRole.name} Permissions</h2>
                   </div>
                   <button
                     type="button"
                     onClick={savePermissions}
-                    className="rounded-xl bg-[#161514] px-5 py-2 text-xs font-semibold text-white"
+                    className="rounded-xl bg-[#231e19] px-5 py-2 text-xs font-semibold text-white"
                   >
                     Save Permissions
                   </button>
@@ -102,14 +102,14 @@ export default function AdminRolesPage() {
                 <div className="space-y-5">
                   {modules.map((mod) => (
                     <div key={mod} className="space-y-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#b87d4b]">{mod}</h3>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#8d7b67]">{mod}</h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {permissions
                           .filter((p) => p.module === mod)
                           .map((p) => (
                             <label
                               key={p.id}
-                              className="flex items-start gap-2.5 rounded-xl border border-[#e5e1d8] bg-[#faf8f4] p-3 text-xs cursor-pointer"
+                              className="flex items-start gap-2.5 rounded-xl border border-[#dfd3c5] bg-[#faf5ef] p-3 text-xs cursor-pointer"
                             >
                               <input
                                 type="checkbox"
@@ -119,7 +119,7 @@ export default function AdminRolesPage() {
                               />
                               <div>
                                 <p className="font-semibold">{p.name}</p>
-                                <p className="text-[11px] text-[#68645c]">{p.codename}</p>
+                                <p className="text-[11px] text-[#706256]">{p.codename}</p>
                               </div>
                             </label>
                           ))}

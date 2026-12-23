@@ -93,9 +93,9 @@ function TrackOrderContent() {
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="text-center space-y-2">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#b87d4b] font-semibold">Live Tracking</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-[#8d7b67] font-semibold">Live Tracking</p>
         <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold">Track Your Order</h1>
-        <p className="text-sm text-[#6e6a63]">Enter your order number and phone number to view real-time progress.</p>
+        <p className="text-sm text-[#706256]">Enter your order number and phone number to view real-time progress.</p>
       </div>
 
       <form
@@ -103,25 +103,25 @@ function TrackOrderContent() {
           e.preventDefault();
           fetchOrder(orderNumber, phone);
         }}
-        className="rounded-2xl border border-[#e6e0d6] bg-white p-5 grid grid-cols-1 sm:grid-cols-12 gap-3"
+        className="rounded-2xl border border-[#dfd3c5] bg-white p-5 grid grid-cols-1 sm:grid-cols-12 gap-3"
       >
         <input
           required
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
           placeholder="Order Number (e.g. NS-20261220-...)"
-          className="sm:col-span-5 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-2.5 text-sm"
+          className="sm:col-span-5 rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-4 py-2.5 text-sm"
         />
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="Phone Number (+2519...)"
-          className="sm:col-span-4 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-2.5 text-sm"
+          className="sm:col-span-4 rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-4 py-2.5 text-sm"
         />
         <button
           type="submit"
           disabled={loading}
-          className="sm:col-span-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#141413] px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white hover:bg-[#2d2b28]"
+          className="sm:col-span-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e1915] px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white hover:bg-[#2d2b28]"
         >
           <Search className="h-4 w-4" /> {loading ? "Checking..." : "Track"}
         </button>
@@ -133,18 +133,18 @@ function TrackOrderContent() {
 
       {order && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-[#e6e0d6] bg-white p-6 space-y-5">
+          <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#f0ebe2] pb-4">
               <div>
-                <p className="text-xs text-[#6e6a63]">Order Number</p>
-                <p className="font-mono text-lg font-semibold text-[#141413]">{order.order_number}</p>
+                <p className="text-xs text-[#706256]">Order Number</p>
+                <p className="font-mono text-lg font-semibold text-[#1e1915]">{order.order_number}</p>
               </div>
               <div className="text-right">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141413] px-3.5 py-1.5 text-xs font-semibold text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e1915] px-3.5 py-1.5 text-xs font-semibold text-white">
                   {order.status === "delivered" ? <PackageCheck className="h-3.5 w-3.5" /> : <Clock className="h-3.5 w-3.5" />}
                   {order.status_display}
                 </span>
-                <p className="mt-1 text-[11px] text-[#6e6a63]">
+                <p className="mt-1 text-[11px] text-[#706256]">
                   Updated {new Date(order.updated_at).toLocaleString()}
                 </p>
               </div>
@@ -171,23 +171,23 @@ function TrackOrderContent() {
                     <div
                       className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${
                         completed
-                          ? "border-[#141413] bg-[#141413] text-white"
-                          : "border-[#d6cfc2] bg-[#faf8f4] text-[#8e887e]"
+                          ? "border-[#1e1915] bg-[#1e1915] text-white"
+                          : "border-[#c8b7a7] bg-[#faf5ef] text-[#8e887e]"
                       }`}
                     >
                       {completed ? <CheckCircle2 className="h-3.5 w-3.5" /> : index + 1}
                     </div>
                     <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#f5f2ec] pb-2.5">
                       <div>
-                        <p className={`text-sm ${isCurrent ? "font-bold text-[#141413]" : completed ? "font-medium text-[#141413]" : "text-[#8e887e]"}`}>
+                        <p className={`text-sm ${isCurrent ? "font-bold text-[#1e1915]" : completed ? "font-medium text-[#1e1915]" : "text-[#8e887e]"}`}>
                           {step.label}
                         </p>
                         {historyEntry?.note && (
-                          <p className="text-xs text-[#6e6a63] mt-0.5">{historyEntry.note}</p>
+                          <p className="text-xs text-[#706256] mt-0.5">{historyEntry.note}</p>
                         )}
                       </div>
                       {historyEntry && (
-                        <span className="text-[11px] text-[#6e6a63]">
+                        <span className="text-[11px] text-[#706256]">
                           {new Date(historyEntry.created_at).toLocaleString()}
                         </span>
                       )}
@@ -198,15 +198,15 @@ function TrackOrderContent() {
             </div>
 
             {order.delivery_assignment && (
-              <div className="rounded-xl bg-[#faf8f4] border border-[#e6e0d6] p-4 flex items-center justify-between text-sm">
+              <div className="rounded-xl bg-[#faf5ef] border border-[#dfd3c5] p-4 flex items-center justify-between text-sm">
                 <div className="flex items-center gap-3">
-                  <Truck className="h-5 w-5 text-[#b87d4b]" />
+                  <Truck className="h-5 w-5 text-[#8d7b67]" />
                   <div>
                     <p className="font-semibold">Courier: {order.delivery_assignment.delivery_worker_name}</p>
-                    <p className="text-xs text-[#6e6a63]">{order.delivery_assignment.delivery_worker_phone}</p>
+                    <p className="text-xs text-[#706256]">{order.delivery_assignment.delivery_worker_phone}</p>
                   </div>
                 </div>
-                <span className="text-xs uppercase tracking-wider font-semibold text-[#b87d4b]">
+                <span className="text-xs uppercase tracking-wider font-semibold text-[#8d7b67]">
                   {order.delivery_assignment.status.replace(/_/g, " ")}
                 </span>
               </div>
@@ -239,7 +239,7 @@ function TrackOrderContent() {
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="Why would you like to cancel this order?"
-                  className="w-full rounded-lg border border-[#d6cfc2] bg-white p-2.5 text-sm"
+                  className="w-full rounded-lg border border-[#c8b7a7] bg-white p-2.5 text-sm"
                   rows={2}
                 />
                 <div className="flex gap-2">
@@ -255,14 +255,14 @@ function TrackOrderContent() {
           </div>
 
           {/* Items Summary */}
-          <div className="rounded-2xl border border-[#e6e0d6] bg-white p-6 space-y-4">
+          <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
             <h2 className="font-serif-display text-xl font-semibold">Items in Order</h2>
             <div className="space-y-3">
               {order.items?.map((item) => (
                 <div key={item.id} className="flex items-center justify-between text-sm border-b border-[#f5f2ec] pb-2.5">
                   <div>
                     <p className="font-medium">{item.product_name}</p>
-                    <p className="text-xs text-[#6e6a63]">{item.size} · {item.color} · Qty {item.quantity}</p>
+                    <p className="text-xs text-[#706256]">{item.size} · {item.color} · Qty {item.quantity}</p>
                   </div>
                   <p className="font-semibold">{formatETB(item.subtotal_etb)}</p>
                 </div>

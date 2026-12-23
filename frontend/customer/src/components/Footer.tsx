@@ -2,101 +2,48 @@
 
 import React from "react";
 import Link from "next/link";
-import { Instagram, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { mediaUrl } from "@/lib/utils";
 
 export function Footer() {
   const { settings } = useStore();
+  const logoSrc = settings?.logo_url ? mediaUrl(settings.logo_url) : "/nitsu-logo.png";
 
   return (
-    <footer className="border-t border-[#e6e0d6] bg-[#141413] text-[#faf8f4] mt-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div className="md:col-span-2">
-            <h3 className="font-serif-display text-2xl font-semibold tracking-tight">
-              {settings?.store_name || "Nesanet Studio"}
-            </h3>
-            <p className="mt-3 text-sm text-[#c7c1b8] max-w-md leading-relaxed">
-              {settings?.store_description ||
-                "Curated limited-drop apparel designed in Addis Ababa with fast courier delivery."}
+    <footer className="hidden md:block border-t border-[#dfd3c5] bg-[#faf5ef] text-[#1e1915] mt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="flex items-center gap-4">
+            <img
+              src={logoSrc}
+              alt={settings?.store_name || "NITSU SHAPEWEAR"}
+              className="h-12 w-auto object-contain"
+            />
+            <p className="text-xs text-[#706256] max-w-xs">
+              {settings?.store_address || "Addis Ababa, Ethiopia"} · {settings?.store_phone || "+251911000001"}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {settings?.instagram_url && (
-                <a
-                  href={settings.instagram_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#3a3834] px-4 py-2 text-xs uppercase tracking-wider hover:border-[#b87d4b] hover:text-[#b87d4b] transition-colors"
-                >
-                  <Instagram className="h-3.5 w-3.5" /> Instagram
-                </a>
-              )}
-              {settings?.tiktok_url && (
-                <a
-                  href={settings.tiktok_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#3a3834] px-4 py-2 text-xs uppercase tracking-wider hover:border-[#b87d4b] hover:text-[#b87d4b] transition-colors"
-                >
-                  TikTok
-                </a>
-              )}
-              {settings?.telegram_url && (
-                <a
-                  href={settings.telegram_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#3a3834] px-4 py-2 text-xs uppercase tracking-wider hover:border-[#b87d4b] hover:text-[#b87d4b] transition-colors"
-                >
-                  <Send className="h-3.5 w-3.5" /> Telegram
-                </a>
-              )}
-            </div>
           </div>
 
-          <div>
-            <h4 className="text-xs uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Navigation</h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#d6d0c7]">
-              <li><Link href="/shop" className="hover:text-white">All Pieces</Link></li>
-              <li><Link href="/shop?featured=true" className="hover:text-white">Featured Drop</Link></li>
-              <li><Link href="/track-order" className="hover:text-white">Track Your Order</Link></li>
-              <li><Link href="/account" className="hover:text-white">Customer Account</Link></li>
-              <li><Link href="/cart" className="hover:text-white">Shopping Bag</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Store Support</h4>
-            <ul className="mt-4 space-y-3 text-sm text-[#d6d0c7]">
-              <li className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 mt-0.5 text-[#b87d4b] shrink-0" />
-                <a href={`tel:${settings?.store_phone || "+251911000001"}`} className="hover:text-white">
-                  {settings?.store_phone || "+251911000001"}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MessageCircle className="h-4 w-4 mt-0.5 text-[#b87d4b] shrink-0" />
-                <a
-                  href={`https://wa.me/${(settings?.whatsapp_number || "+251911000001").replace(/[^0-9]/g, "")}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  WhatsApp Support
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 mt-0.5 text-[#b87d4b] shrink-0" />
-                <span>{settings?.store_address || "Bole Medhanialem, Addis Ababa"}</span>
-              </li>
-              <li className="text-xs text-[#9c958b]">{settings?.business_hours || "Mon - Sat: 9:00 AM - 8:00 PM"}</li>
-            </ul>
+          <div className="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-[0.18em] text-[#706256]">
+            <Link href="/shop" className="hover:text-[#1e1915]">Shop</Link>
+            <Link href="/track-order" className="hover:text-[#1e1915]">Track Order</Link>
+            <Link href="/account" className="hover:text-[#1e1915]">Account</Link>
+            {settings?.instagram_url && (
+              <a href={settings.instagram_url} target="_blank" rel="noreferrer" className="hover:text-[#1e1915]">
+                Instagram
+              </a>
+            )}
+            {settings?.tiktok_url && (
+              <a href={settings.tiktok_url} target="_blank" rel="noreferrer" className="hover:text-[#1e1915]">
+                TikTok
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#292724] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#9c958b]">
-          <p>© {new Date().getFullYear()} {settings?.store_name || "Nesanet Studio"}. All prices in {settings?.currency || "ETB"}.</p>
-          <p>Phone-confirmed orders · Same-day Addis courier delivery</p>
+        <div className="mt-8 pt-6 border-t border-[#dfd3c5]/70 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#a5907d]">
+          <span>© {new Date().getFullYear()} {settings?.store_name || "NITSU SHAPEWEAR"}</span>
+          <span>All prices in {settings?.currency || "ETB"}</span>
         </div>
       </div>
     </footer>

@@ -264,24 +264,56 @@ class Command(BaseCommand):
             },
         )
 
-        # 3. Store Settings & Hero Image
+        # 3. Store Settings, Logo & Hero Image
         store = StoreSettings.get_solo()
-        hero_path = Path(settings.MEDIA_ROOT) / "seed" / "influencer-hero.jpg"
-        if hero_path.exists() and not store.influencer_image:
-            with open(hero_path, "rb") as f:
-                store.influencer_image.save("influencer-hero.jpg", File(f), save=True)
+        store.store_name = "NITSU SHAPEWEAR"
+        store.tagline = "Sculpting silhouettes & second-skin luxury shapewear, designed to celebrate every curve."
+        store.brand_primary_color = "#8D7B67"
+        store.brand_accent_color = "#A5907D"
+        store.influencer_name = "Nitsu"
+        store.influencer_handle = "@nitsu.shapewear"
+        store.influencer_bio = (
+            "Founder & creative director crafting seamless shapewear, breathable sculpting essentials, "
+            "and tonal luxury apparel in Addis Ababa."
+        )
+        store.store_description = (
+            "Curated sculpting shapewear and second-skin luxury essentials crafted for comfort, poise, and everyday confidence."
+        )
+        store.instagram_url = "https://instagram.com/nitsu.shapewear"
+        store.tiktok_url = "https://tiktok.com/@nitsu.shapewear"
+        store.telegram_url = "https://t.me/nitsu_shapewear"
+        store.promo_banners = [
+            {
+                "id": "drop-01",
+                "eyebrow": "SIGNATURE EDIT · NITSU SHAPEWEAR",
+                "title": "Second-Skin Sculpt & Poise",
+                "subtitle": "Seamless compression bodysuits, tonal shapewear, and tailored layers in five skin-inspired shades.",
+                "cta_text": "Shop Collection",
+                "cta_href": "/shop?featured=true",
+                "active": True,
+            }
+        ]
+        logo_path = Path(settings.MEDIA_ROOT) / "seed" / "nitsu-logo.png"
+        if logo_path.exists():
+            with open(logo_path, "rb") as f:
+                store.logo.save("nitsu-logo.png", File(f), save=False)
+        nitsu_hero_path = Path(settings.MEDIA_ROOT) / "seed" / "nitsu_products" / "faja-zip-taupe.jpg"
+        if nitsu_hero_path.exists():
+            with open(nitsu_hero_path, "rb") as f:
+                store.influencer_image.save("nitsu-hero.jpg", File(f), save=False)
+        store.save()
 
-        # 4. Categories
+        # 4. Categories (100% NITSU SHAPEWEAR)
+        Category.objects.filter(slug__in=["outerwear", "linen-sets", "essentials", "dresses", "denim"]).update(is_active=False)
         categories_data = [
-            ("outerwear", "Outerwear", "Tailored trench coats, blazers, and structured layers.", 1),
-            ("linen-sets", "Linen & Sets", "Breathable two-piece tailored linen ensembles.", 2),
-            ("essentials", "Heavyweight Essentials", "Boxy fleece hoodies and elevated everyday staples.", 3),
-            ("dresses", "Evening & Dresses", "Fluid satin slip dresses and occasion silhouettes.", 4),
-            ("denim", "Denim & Street", "Washed raw denim jackets and studio streetwear.", 5),
+            ("shapewear", "Sculpt Bodysuits", "360-degree seamless compression bodysuits and open-bust shapers.", 1),
+            ("waist-trainers", "Waist Trainers", "High-waist hook-and-eye trainers and glute-lifting shorts.", 2),
+            ("fajas", "Full-Body Fajas", "Full-support front-hook and front-zip lace-trim sculpting fajas.", 3),
+            ("active-sets", "Compression Active", "Front-zip sculpting sports bras and high-rise compression leggings.", 4),
         ]
         cat_map = {}
         for slug, name, desc, order in categories_data:
-            cat, _ = Category.objects.get_or_create(
+            cat, _ = Category.objects.update_or_create(
                 slug=slug,
                 defaults={"name": name, "description": desc, "display_order": order, "is_active": True},
             )
@@ -303,313 +335,200 @@ class Command(BaseCommand):
         hoodie_oat_img = _ensure_editorial_product_image("hoodie-oat.png", "#ECE9E2", "#DFD7C8", "#C8BEAD", "Oatmeal Hoodie", "hoodie")
         dress_onyx_img = _ensure_editorial_product_image("dress-onyx.png", "#EFECE7", "#1B1B1A", "#333230", "Onyx Column Dress", "dress")
         jacket_camel_img = _ensure_editorial_product_image("jacket-camel.png", "#F3EFE8", "#B88B5E", "#8F6A44", "Cropped Wool Jacket", "jacket")
+        sculpt_umber_img = _ensure_editorial_product_image("sculpt-umber.png", "#FAF5EF", "#8D7B67", "#766655", "Sculpt Bodysuit", "dress")
+        sculpt_champagne_img = _ensure_editorial_product_image("sculpt-champagne.png", "#FAF5EF", "#F0DEC8", "#C8B7A7", "Seamless Shaper", "trousers")
+        sculpt_taupe_img = _ensure_editorial_product_image("sculpt-taupe.png", "#FAF5EF", "#A5907D", "#8D7B67", "Contour Slip", "dress")
+        sculpt_stone_img = _ensure_editorial_product_image("sculpt-stone.png", "#FAF5EF", "#C8B7A7", "#A5907D", "Lounge Set", "linen")
 
-        # 6. Products, Variants & Inventory
-        products_spec = [
+        # 6. Flagship NITSU Shapewear Products (User-Uploaded Multi-Angle Photography)
+        nitsu_dir = Path(settings.MEDIA_ROOT) / "seed" / "nitsu_products"
+        real_shapewear_specs = [
             {
-                "sku": "NS-TRENCH-01",
-                "slug": "addis-camel-trench-coat",
-                "name": "Addis Tailored Camel Trench Coat",
-                "category": cat_map["outerwear"],
-                "short_description": "Double-breasted water-resistant gabardine trench with horn buttons and storm flap.",
-                "description": "Our signature statement coat worn by Nesanet in Drop 04. Crafted from heavyweight brushed cotton gabardine with an effortless oversized drape, adjustable waist belt, and full satin lining.",
-                "price_etb": Decimal("6800.00"),
-                "discount_price_etb": Decimal("5950.00"),
+                "sku": "NT-ZIP-01",
+                "slug": "nitsu-side-zip-lace-trim-sculpt-bodysuit",
+                "name": "NITSU Side-Zip Lace-Trim Sculpt Bodysuit",
+                "category": cat_map["shapewear"],
+                "short_description": "Open-bust core compression shaper with smooth side zipper, adjustable straps, and sheer lace-trim thigh smoothing.",
+                "description": "Engineered for an instant hourglass silhouette. Features a discreet side zipper with inner hook-and-eye support, convertible straps, breathable mesh panels, and silicone-backed lace thigh cuffs that never roll.",
+                "price_etb": Decimal("3800.00"),
+                "discount_price_etb": Decimal("3350.00"),
                 "is_featured": True,
                 "is_new_arrival": True,
                 "is_trending": True,
                 "is_best_seller": True,
-                "image": trench_img if trench_img.exists() else linen_img,
+                "images": [
+                    nitsu_dir / "zip-bodysuit-black-front.jpg",
+                    nitsu_dir / "zip-bodysuit-black-side.jpg",
+                    nitsu_dir / "zip-bodysuit-black-strap.jpg",
+                    nitsu_dir / "zip-bodysuit-champagne-front.jpg",
+                ],
                 "variants": [
-                    ("S", "Camel Sand", "#C8A986", 12),
-                    ("M", "Camel Sand", "#C8A986", 18),
-                    ("L", "Camel Sand", "#C8A986", 10),
-                    ("M", "Espresso", "#4A3628", 8),
+                    ("XS", "Obsidian Black", "#1E1915", 10),
+                    ("S", "Obsidian Black", "#1E1915", 18),
+                    ("M", "Obsidian Black", "#1E1915", 22),
+                    ("L", "Obsidian Black", "#1E1915", 16),
+                    ("XL", "Obsidian Black", "#1E1915", 10),
+                    ("S", "Champagne Sand", "#F0DEC8", 14),
+                    ("M", "Champagne Sand", "#F0DEC8", 18),
+                    ("L", "Champagne Sand", "#F0DEC8", 12),
                 ],
             },
             {
-                "sku": "NS-LINEN-02",
-                "slug": "boho-ivory-linen-two-piece",
-                "name": "Ivory Relaxed Linen Two-Piece Set",
-                "category": cat_map["linen-sets"],
-                "short_description": "Crisp breathable Ethiopian-cotton & linen blend camp shirt with wide-leg trousers.",
-                "description": "Designed for Addis sun and effortless travel. Features a relaxed structured collar shirt paired with high-rise wide-leg pleated trousers.",
-                "price_etb": Decimal("4900.00"),
-                "discount_price_etb": None,
-                "is_featured": True,
-                "is_new_arrival": True,
-                "is_trending": True,
-                "is_best_seller": True,
-                "image": linen_img,
-                "variants": [
-                    ("S", "Ivory", "#F4EFE6", 15),
-                    ("M", "Ivory", "#F4EFE6", 20),
-                    ("L", "Ivory", "#F4EFE6", 12),
-                    ("M", "Warm Sand", "#D6C5B3", 9),
-                ],
-            },
-            {
-                "sku": "NS-HOOD-03",
-                "slug": "obsidian-heavyweight-boxy-hoodie",
-                "name": "Obsidian 480gsm Boxy Studio Hoodie",
-                "category": cat_map["essentials"],
-                "short_description": "480gsm combed French terry drop-shoulder cropped boxy hoodie with double-lined hood.",
-                "description": "Ultra-dense 100% combed cotton fleece washed for a vintage matte finish. Structured rib cuffs and zero-twist kangaroo pocket.",
-                "price_etb": Decimal("3400.00"),
-                "discount_price_etb": Decimal("2950.00"),
-                "is_featured": True,
-                "is_new_arrival": False,
-                "is_trending": True,
-                "is_best_seller": True,
-                "image": hoodie_img,
-                "variants": [
-                    ("S", "Obsidian Black", "#161616", 14),
-                    ("M", "Obsidian Black", "#161616", 25),
-                    ("L", "Obsidian Black", "#161616", 16),
-                    ("XL", "Obsidian Black", "#161616", 8),
-                    ("M", "Stone Gray", "#9E9B95", 10),
-                ],
-            },
-            {
-                "sku": "NS-DRESS-04",
-                "slug": "emerald-olive-satin-slip-dress",
-                "name": "Olive Satin Bias-Cut Slip Dress",
-                "category": cat_map["dresses"],
-                "short_description": "Bias-cut liquid satin midi dress with delicate adjustable straps.",
-                "description": "Cut on the bias for a fluid drape that flatters every silhouette. Transition seamlessly from daytime blazer layering to evening dinners.",
-                "price_etb": Decimal("4200.00"),
-                "discount_price_etb": None,
-                "is_featured": True,
-                "is_new_arrival": True,
-                "is_trending": False,
-                "is_best_seller": False,
-                "image": dress_img,
-                "variants": [
-                    ("XS", "Emerald Olive", "#3D4F41", 7),
-                    ("S", "Emerald Olive", "#3D4F41", 12),
-                    ("M", "Emerald Olive", "#3D4F41", 14),
-                    ("L", "Emerald Olive", "#3D4F41", 6),
-                ],
-            },
-            {
-                "sku": "NS-DENIM-05",
-                "slug": "charcoal-washed-raw-denim-jacket",
-                "name": "Washed Charcoal Cropped Denim Jacket",
-                "category": cat_map["denim"],
-                "short_description": "14oz Japanese-mill washed charcoal denim with contrast ecru topstitching.",
-                "description": "Boxy cropped trucker silhouette featuring custom brushed-nickel hardware, twin chest flap pockets, and subtle enzyme wash.",
-                "price_etb": Decimal("5200.00"),
-                "discount_price_etb": Decimal("4600.00"),
-                "is_featured": False,
-                "is_new_arrival": True,
-                "is_trending": True,
-                "is_best_seller": False,
-                "image": denim_img,
-                "variants": [
-                    ("S", "Washed Charcoal", "#373A40", 9),
-                    ("M", "Washed Charcoal", "#373A40", 13),
-                    ("L", "Washed Charcoal", "#373A40", 11),
-                ],
-            },
-            {
-                "sku": "NS-BLAZER-06",
-                "slug": "nesanet-editorial-cream-blazer",
-                "name": "Editorial Oversized Cream Linen Blazer",
-                "category": cat_map["outerwear"],
-                "short_description": "Single-breasted architectural blazer as featured in Nesanet's brand campaign.",
-                "description": "Relaxed padded shoulder profile with breathable viscose-linen weave and interior welt pocket.",
-                "price_etb": Decimal("5800.00"),
-                "discount_price_etb": None,
-                "is_featured": True,
-                "is_new_arrival": True,
-                "is_trending": True,
-                "is_best_seller": True,
-                "image": hero_path if hero_path.exists() else linen_img,
-                "variants": [
-                    ("S", "Warm Cream", "#EAE3D5", 10),
-                    ("M", "Warm Cream", "#EAE3D5", 15),
-                    ("L", "Warm Cream", "#EAE3D5", 8),
-                ],
-            },
-            {
-                "sku": "NS-TEE-07",
-                "slug": "addis-heavy-cotton-box-tee-sand",
-                "name": "Heavyweight 280gsm Studio Box Tee",
-                "category": cat_map["essentials"],
-                "short_description": "Relaxed drop-shoulder combed cotton jersey tee with high-rib crew collar.",
-                "description": "Cut for a clean boxy drape from 280gsm Ethiopian combed cotton. Pre-shrunk and garment-washed for softness.",
-                "price_etb": Decimal("1850.00"),
-                "discount_price_etb": Decimal("1550.00"),
-                "is_featured": False,
-                "is_new_arrival": True,
-                "is_trending": True,
-                "is_best_seller": True,
-                "image": tee_sand_img,
-                "variants": [
-                    ("S", "Warm Sand", "#D9CBB8", 18),
-                    ("M", "Warm Sand", "#D9CBB8", 24),
-                    ("L", "Warm Sand", "#D9CBB8", 16),
-                    ("XL", "Warm Sand", "#D9CBB8", 10),
-                    ("M", "Espresso", "#3F2E23", 14),
-                ],
-            },
-            {
-                "sku": "NS-TEE-08",
-                "slug": "espresso-ribbed-signature-tee",
-                "name": "Espresso Minimalist Signature Tee",
-                "category": cat_map["essentials"],
-                "short_description": "Deep espresso 280gsm relaxed tee with tonal embroidered Nesanet crest.",
-                "description": "Pairs effortlessly under linen blazers and raw denim jackets. Dense collar rib retains shape wash after wash.",
-                "price_etb": Decimal("1950.00"),
-                "discount_price_etb": None,
-                "is_featured": False,
-                "is_new_arrival": True,
-                "is_trending": False,
-                "is_best_seller": True,
-                "image": tee_espresso_img,
-                "variants": [
-                    ("S", "Espresso", "#3F2E23", 12),
-                    ("M", "Espresso", "#3F2E23", 20),
-                    ("L", "Espresso", "#3F2E23", 14),
-                ],
-            },
-            {
-                "sku": "NS-TROUSER-09",
-                "slug": "kazanchis-double-pleat-tailored-trousers",
-                "name": "Kazanchis Double-Pleat Tailored Trousers",
-                "category": cat_map["linen-sets"],
-                "short_description": "High-waisted wide-leg wool-blend tailored trousers with crisp front pleats.",
-                "description": "Designed for day-to-night versatility with side-tab waist adjusters, belt loops, and full-length drape.",
-                "price_etb": Decimal("3900.00"),
-                "discount_price_etb": Decimal("3450.00"),
-                "is_featured": True,
-                "is_new_arrival": True,
-                "is_trending": True,
-                "is_best_seller": False,
-                "image": trouser_charcoal_img,
-                "variants": [
-                    ("S", "Charcoal", "#2E2F33", 10),
-                    ("M", "Charcoal", "#2E2F33", 16),
-                    ("L", "Charcoal", "#2E2F33", 12),
-                    ("M", "Ivory", "#FBF9F4", 9),
-                ],
-            },
-            {
-                "sku": "NS-TROUSER-10",
-                "slug": "bole-ivory-resort-linen-pant",
-                "name": "Bole Wide-Leg Resort Linen Trousers",
-                "category": cat_map["linen-sets"],
-                "short_description": "Airy ivory linen trousers with concealed side zip and relaxed fluid leg.",
-                "description": "Breathable summer tailoring woven for warm afternoons and elevated casual styling.",
-                "price_etb": Decimal("3600.00"),
-                "discount_price_etb": None,
-                "is_featured": False,
-                "is_new_arrival": True,
-                "is_trending": False,
-                "is_best_seller": True,
-                "image": trouser_ivory_img,
-                "variants": [
-                    ("XS", "Ivory", "#FBF9F4", 8),
-                    ("S", "Ivory", "#FBF9F4", 14),
-                    ("M", "Ivory", "#FBF9F4", 18),
-                    ("L", "Ivory", "#FBF9F4", 10),
-                ],
-            },
-            {
-                "sku": "NS-SKIRT-11",
-                "slug": "amber-bronze-satin-midi-skirt",
-                "name": "Bronze Liquid Satin Bias Midi Skirt",
-                "category": cat_map["dresses"],
-                "short_description": "Bias-cut warm bronze satin midi skirt with concealed elastic waistband.",
-                "description": "Catches warm light with subtle sheen. Style with our Studio Box Tee or Ivory Linen Shirt.",
+                "sku": "NT-SEAMLESS-02",
+                "slug": "nitsu-seamless-compression-snap-bodysuit",
+                "name": "NITSU Seamless Compression Snap Bodysuit",
+                "category": cat_map["shapewear"],
+                "short_description": "360-degree seamless compression bodysuit with double-snap gusset and non-compression sculpted bust.",
+                "description": "Our signature everyday second-skin bodysuit available across five rich skin-inspired tones. Smooths the waist and back posture with adjustable straps, a no-compression bust fit for all cup sizes, and double-snap closure.",
                 "price_etb": Decimal("3200.00"),
-                "discount_price_etb": Decimal("2800.00"),
+                "discount_price_etb": Decimal("2850.00"),
                 "is_featured": True,
                 "is_new_arrival": True,
                 "is_trending": True,
-                "is_best_seller": False,
-                "image": skirt_bronze_img,
+                "is_best_seller": True,
+                "images": [
+                    nitsu_dir / "seamless-bodysuit-multicolor.jpg",
+                    nitsu_dir / "seamless-bodysuit-umber-snap.jpg",
+                    nitsu_dir / "seamless-bodysuit-taupe-guide.jpg",
+                    nitsu_dir / "seamless-bodysuit-champagne-bra.jpg",
+                    nitsu_dir / "seamless-bodysuit-sculpt-guide.jpg",
+                ],
                 "variants": [
-                    ("XS", "Warm Bronze", "#9C6D46", 9),
-                    ("S", "Warm Bronze", "#9C6D46", 14),
-                    ("M", "Warm Bronze", "#9C6D46", 12),
-                    ("L", "Warm Bronze", "#9C6D46", 7),
+                    ("XS", "Umber", "#8D7B67", 12),
+                    ("S", "Umber", "#8D7B67", 20),
+                    ("M", "Umber", "#8D7B67", 24),
+                    ("L", "Umber", "#8D7B67", 16),
+                    ("S", "Warm Taupe", "#A5907D", 15),
+                    ("M", "Warm Taupe", "#A5907D", 20),
+                    ("M", "Champagne", "#F0DEC8", 18),
+                    ("M", "Obsidian", "#1E1915", 16),
                 ],
             },
             {
-                "sku": "NS-HOOD-12",
-                "slug": "oatmeal-melange-studio-hoodie",
-                "name": "Oatmeal Melange Heavyweight Hoodie",
-                "category": cat_map["essentials"],
-                "short_description": "Warm oatmeal 480gsm French terry hoodie with structured boxy fit.",
-                "description": "Soft brushed interior with tonal stitching and oversized double-layer hood.",
+                "sku": "NT-HOOKSHORT-03",
+                "slug": "nitsu-high-waist-hook-waist-trainer-shaper",
+                "name": "NITSU High-Waist Hook Waist-Trainer Shaper",
+                "category": cat_map["waist-trainers"],
+                "short_description": "Three-row front hook-and-eye waist trainer paired with glute-lifting mesh thigh shorts.",
+                "description": "Targeted triple-column front compression controls the midsection while anatomically contoured rear pockets lift and define naturally without flattening.",
                 "price_etb": Decimal("3500.00"),
                 "discount_price_etb": None,
-                "is_featured": False,
+                "is_featured": True,
                 "is_new_arrival": True,
                 "is_trending": True,
                 "is_best_seller": True,
-                "image": hoodie_oat_img,
+                "images": [
+                    nitsu_dir / "hook-shaper-black-front.jpg",
+                    nitsu_dir / "hook-shaper-black-side.jpg",
+                ],
                 "variants": [
-                    ("S", "Oatmeal", "#DFD7C8", 11),
-                    ("M", "Oatmeal", "#DFD7C8", 19),
-                    ("L", "Oatmeal", "#DFD7C8", 15),
-                    ("XL", "Oatmeal", "#DFD7C8", 7),
+                    ("S", "Obsidian Black", "#1E1915", 14),
+                    ("M", "Obsidian Black", "#1E1915", 22),
+                    ("L", "Obsidian Black", "#1E1915", 16),
+                    ("XL", "Obsidian Black", "#1E1915", 10),
                 ],
             },
             {
-                "sku": "NS-DRESS-13",
-                "slug": "onyx-sleeveless-column-maxi-dress",
-                "name": "Onyx Sculpted Column Midi Dress",
-                "category": cat_map["dresses"],
-                "short_description": "Minimalist black crepe column dress with clean square neckline and back slit.",
-                "description": "Evening elegance with structured ponte-crepe drape that moves comfortably from dinner to gallery nights.",
-                "price_etb": Decimal("4800.00"),
-                "discount_price_etb": Decimal("4350.00"),
-                "is_featured": True,
-                "is_new_arrival": False,
-                "is_trending": True,
-                "is_best_seller": True,
-                "image": dress_onyx_img,
-                "variants": [
-                    ("XS", "Onyx Black", "#1B1B1A", 6),
-                    ("S", "Onyx Black", "#1B1B1A", 12),
-                    ("M", "Onyx Black", "#1B1B1A", 15),
-                    ("L", "Onyx Black", "#1B1B1A", 9),
-                ],
-            },
-            {
-                "sku": "NS-JACKET-14",
-                "slug": "camel-cropped-brushed-wool-jacket",
-                "name": "Camel Cropped Brushed Wool Jacket",
-                "category": cat_map["outerwear"],
-                "short_description": "Short boxy tailored jacket in camel brushed wool blend with concealed placket.",
-                "description": "Ideal for cool Addis evenings. Features patch chest pockets, relaxed sleeves, and satin lining.",
-                "price_etb": Decimal("6200.00"),
-                "discount_price_etb": Decimal("5600.00"),
+                "sku": "NT-FAJAHOOK-04",
+                "slug": "nitsu-full-body-front-hook-lace-faja",
+                "name": "NITSU Full-Body Front-Hook Lace Faja",
+                "category": cat_map["fajas"],
+                "short_description": "Full-support sleeveless faja bodysuit with front multi-level hook placket and floral lace thigh bands.",
+                "description": "High-compression sculpting garment designed for full torso, back, and thigh smoothing with wide cushioned shoulder straps and easy front hook closure.",
+                "price_etb": Decimal("4200.00"),
+                "discount_price_etb": Decimal("3750.00"),
                 "is_featured": True,
                 "is_new_arrival": True,
-                "is_trending": False,
+                "is_trending": True,
                 "is_best_seller": False,
-                "image": jacket_camel_img,
+                "images": [
+                    nitsu_dir / "faja-hook-sand.jpg",
+                ],
                 "variants": [
-                    ("S", "Camel", "#B88B5E", 8),
-                    ("M", "Camel", "#B88B5E", 12),
-                    ("L", "Camel", "#B88B5E", 7),
-                    ("M", "Charcoal", "#373A40", 6),
+                    ("S", "Champagne Sand", "#F0DEC8", 12),
+                    ("M", "Champagne Sand", "#F0DEC8", 18),
+                    ("L", "Champagne Sand", "#F0DEC8", 14),
+                    ("XL", "Champagne Sand", "#F0DEC8", 8),
+                ],
+            },
+            {
+                "sku": "NT-FAJAZIP-05",
+                "slug": "nitsu-front-zip-contour-lace-faja",
+                "name": "NITSU Front-Zip Contour Lace Faja",
+                "category": cat_map["fajas"],
+                "short_description": "Sculpted dusty-taupe full-contour shaper with seamless front zipper and reinforced bust seams.",
+                "description": "Silky matte compression faja tailored in NITSU's signature Warm Taupe shade with sculpted bust seams, full back support, and delicate lace-trimmed thigh cuffs.",
+                "price_etb": Decimal("4350.00"),
+                "discount_price_etb": None,
+                "is_featured": True,
+                "is_new_arrival": True,
+                "is_trending": True,
+                "is_best_seller": True,
+                "images": [
+                    nitsu_dir / "faja-zip-taupe.jpg",
+                ],
+                "variants": [
+                    ("S", "Warm Taupe", "#A5907D", 14),
+                    ("M", "Warm Taupe", "#A5907D", 20),
+                    ("L", "Warm Taupe", "#A5907D", 12),
+                    ("XL", "Warm Taupe", "#A5907D", 8),
+                ],
+            },
+            {
+                "sku": "NT-ACTIVEZIP-06",
+                "slug": "nitsu-front-zip-compression-active-set",
+                "name": "NITSU Front-Zip Compression Active Set",
+                "category": cat_map["active-sets"],
+                "short_description": "Two-piece sculpting front-zip sports bra with adjustable side-cinch band and high-rise leggings.",
+                "description": "High-support studio activewear featuring a locking front zipper, customizable rib-cinching side strap, and high-waisted sculpting leggings.",
+                "price_etb": Decimal("4600.00"),
+                "discount_price_etb": Decimal("4100.00"),
+                "is_featured": True,
+                "is_new_arrival": True,
+                "is_trending": True,
+                "is_best_seller": True,
+                "images": [
+                    nitsu_dir / "active-zip-set-terracotta.jpg",
+                    nitsu_dir / "active-zip-set-stone.jpg",
+                ],
+                "variants": [
+                    ("S", "Terracotta Clay", "#B66F5D", 12),
+                    ("M", "Terracotta Clay", "#B66F5D", 16),
+                    ("L", "Terracotta Clay", "#B66F5D", 10),
+                    ("S", "Stone Mist", "#D5D9DA", 12),
+                    ("M", "Stone Mist", "#D5D9DA", 16),
+                    ("L", "Stone Mist", "#D5D9DA", 10),
                 ],
             },
         ]
 
+        # Archive all non-shapewear / placeholder SKUs so ONLY NITSU SHAPEWEAR products appear
+        Product.objects.filter(
+            sku__in=[
+                "NS-TRENCH-01", "NS-LINEN-02", "NS-HOOD-03", "NS-BLAZER-06",
+                "NT-SCULPT-01", "NT-SHAPER-02", "NT-CONTOUR-03", "NT-LOUNGE-04",
+                "NS-DRESS-04", "NS-DENIM-05", "NS-TEE-07", "NS-TEE-08",
+                "NS-TROUSER-09", "NS-TROUSER-10", "NS-SKIRT-11", "NS-HOOD-12",
+                "NS-DRESS-13", "NS-JACKET-14",
+            ]
+        ).update(is_active=False, is_archived=True)
+
         created_variants = []
-        for spec in products_spec:
-            img_path = spec.pop("image")
+        for spec in real_shapewear_specs:
+            imgs = spec.pop("images")
             variants = spec.pop("variants")
-            product, created = Product.objects.get_or_create(sku=spec["sku"], defaults=spec)
-            if not product.images.exists() and img_path and Path(img_path).exists():
-                with open(img_path, "rb") as f:
-                    p_img = ProductImage(product=product, alt_text=product.name, is_primary=True, display_order=0)
-                    p_img.image.save(Path(img_path).name, File(f), save=True)
+            product, _ = Product.objects.update_or_create(sku=spec["sku"], defaults=spec)
+            if not product.images.exists():
+                for idx, img_path in enumerate(imgs):
+                    if Path(img_path).exists():
+                        with open(img_path, "rb") as f:
+                            p_img = ProductImage(
+                                product=product,
+                                alt_text=f"{product.name} - view {idx + 1}",
+                                is_primary=(idx == 0),
+                                display_order=idx,
+                            )
+                            p_img.image.save(Path(img_path).name, File(f), save=True)
             for size, color, color_hex, qty in variants:
                 v_sku = f"{product.sku}-{size}-{color}".upper().replace(" ", "")
                 variant, _ = ProductVariant.objects.get_or_create(
@@ -623,6 +542,9 @@ class Command(BaseCommand):
                     defaults={"quantity_on_hand": qty, "reserved_quantity": 0, "low_stock_threshold": 5},
                 )
                 created_variants.append(variant)
+
+        # Only keep user's 6 NITSU SHAPEWEAR products active
+        # (Archived legacy non-shapewear items above)
 
         # 7. Create sample orders only if database has zero orders so dashboard & reports reflect real rows
         if Order.objects.count() == 0 and created_variants:

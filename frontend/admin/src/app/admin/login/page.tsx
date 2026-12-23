@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 
 export default function AdminLoginPage() {
@@ -28,15 +27,13 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-[#f6f5f2]">
-      <div className="w-full max-w-md rounded-3xl border border-[#e5e1d8] bg-white p-8 space-y-6 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="h-11 w-11 rounded-2xl bg-[#161514] text-[#c88d55] flex items-center justify-center">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
+    <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-b from-[#f0dec8]/45 via-[#faf5ef] to-[#faf5ef]">
+      <div className="w-full max-w-md rounded-2xl border border-[#dfd3c5] bg-white p-8 space-y-6 shadow-sm">
+        <div className="flex flex-col items-center text-center space-y-3">
+          <img src="/nitsu-logo.png" alt="NITSU Shapewear" className="h-20 w-auto object-contain" />
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Nesanet Studio</p>
-            <h1 className="text-2xl font-bold">Admin & Staff Sign In</h1>
+            <p className="text-[10px] uppercase tracking-[0.24em] text-[#8d7b67] font-semibold">Store Management</p>
+            <h1 className="text-2xl font-bold text-[#1e1915] mt-0.5">Admin &amp; Staff Sign In</h1>
           </div>
         </div>
 
@@ -44,36 +41,36 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#68645c] mb-1.5">Username, Phone, or Email</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#706256] mb-1.5">Username, Phone, or Email</label>
             <input
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="nesanet_admin"
-              className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-3 text-sm"
+              className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-4 py-3 text-sm focus:outline-none focus:border-[#8d7b67]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#68645c] mb-1.5">Password</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#706256] mb-1.5">Password</label>
             <input
               required
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-4 py-3 text-sm"
+              className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-4 py-3 text-sm focus:outline-none focus:border-[#8d7b67]"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-[#161514] py-3.5 text-sm font-semibold text-white hover:bg-[#2a2825]"
+            className="w-full rounded-xl bg-[#8d7b67] py-3.5 text-sm font-semibold text-[#faf5ef] hover:bg-[#1e1915] transition-colors"
           >
             {busy ? "Signing In..." : "Sign In to Admin"}
           </button>
         </form>
 
-        <div className="border-t border-[#f0ebe2] pt-3 text-[11px] text-[#8a857c] space-y-1">
-          <p className="font-semibold text-[#68645c]">Dev Staff Accounts:</p>
+        <div className="border-t border-[#f0dec8] pt-3 text-[11px] text-[#706256] space-y-1">
+          <p className="font-semibold text-[#1e1915]">Dev Staff Accounts:</p>
           <p>Super Admin: nesanet_admin / Nesanet123!</p>
           <p>Store Manager: store_manager / Staff123!</p>
           <p>Order Manager: order_manager / Staff123!</p>

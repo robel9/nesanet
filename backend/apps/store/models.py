@@ -2,27 +2,27 @@ from django.db import models
 
 
 class StoreSettings(models.Model):
-    store_name = models.CharField(max_length=150, default="Nesanet Studio")
-    tagline = models.CharField(max_length=250, default="Modern Ethiopian silhouettes, crafted for the feed and the street.")
+    store_name = models.CharField(max_length=150, default="NITSU SHAPEWEAR")
+    tagline = models.CharField(max_length=250, default="Sculpting silhouettes & second-skin luxury shapewear, designed to celebrate every curve.")
     logo = models.ImageField(upload_to="store/", null=True, blank=True)
-    brand_primary_color = models.CharField(max_length=20, default="#141413")
-    brand_accent_color = models.CharField(max_length=20, default="#C88D55")
+    brand_primary_color = models.CharField(max_length=20, default="#8D7B67")
+    brand_accent_color = models.CharField(max_length=20, default="#A5907D")
 
-    influencer_name = models.CharField(max_length=120, default="Nesanet Tadesse")
-    influencer_handle = models.CharField(max_length=80, default="@nesanet.studio")
+    influencer_name = models.CharField(max_length=120, default="Nitsu")
+    influencer_handle = models.CharField(max_length=80, default="@nitsu.shapewear")
     influencer_bio = models.TextField(
-        default="Addis Ababa creative director & style curator blending tailored minimalism with everyday wearable luxury."
+        default="Founder & creative director crafting seamless shapewear, breathable sculpting essentials, and tonal luxury apparel in Addis Ababa."
     )
     influencer_image = models.ImageField(upload_to="store/", null=True, blank=True)
 
     store_description = models.TextField(
-        default="Curated limited-drop apparel designed in Addis Ababa with nationwide and same-day city delivery."
+        default="Curated sculpting shapewear and second-skin luxury essentials crafted for comfort, poise, and everyday confidence."
     )
     store_phone = models.CharField(max_length=30, default="+251911000001")
     whatsapp_number = models.CharField(max_length=30, default="+251911000001")
-    instagram_url = models.URLField(blank=True, default="https://instagram.com/nesanet.studio")
-    tiktok_url = models.URLField(blank=True, default="https://tiktok.com/@nesanet.studio")
-    telegram_url = models.URLField(blank=True, default="https://t.me/nesanet_studio")
+    instagram_url = models.URLField(blank=True, default="https://instagram.com/nitsu.shapewear")
+    tiktok_url = models.URLField(blank=True, default="https://tiktok.com/@nitsu.shapewear")
+    telegram_url = models.URLField(blank=True, default="https://t.me/nitsu_shapewear")
     store_address = models.TextField(default="Bole Medhanialem, Harmony Building 3rd Floor, Addis Ababa")
 
     default_delivery_fee_etb = models.DecimalField(max_digits=10, decimal_places=2, default=150)
@@ -68,9 +68,9 @@ class StoreSettings(models.Model):
                 promo_banners=[
                     {
                         "id": "drop-01",
-                        "eyebrow": "DROP 04 · AS SEEN ON TIKTOK & IG",
-                        "title": "The Linen & Structure Edit",
-                        "subtitle": "Small-batch tailoring and heavyweight essentials curated by Nesanet.",
+                        "eyebrow": "SIGNATURE EDIT · NITSU SHAPEWEAR",
+                        "title": "Second-Skin Sculpt & Poise",
+                        "subtitle": "Seamless compression bodysuits, tonal shapewear, and tailored layers in five skin-inspired shades.",
                         "cta_text": "Shop Collection",
                         "cta_href": "/shop?featured=true",
                         "active": True,

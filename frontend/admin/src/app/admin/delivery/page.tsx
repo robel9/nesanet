@@ -71,20 +71,20 @@ export default function AdminDeliveryPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Logistics</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#8d7b67] font-semibold">Logistics</p>
             <h1 className="text-2xl font-bold">Delivery Fleet & Tracking</h1>
           </div>
           <button
             type="button"
             onClick={() => setShowAdd(!showAdd)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#161514] px-4 py-2.5 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#231e19] px-4 py-2.5 text-xs font-semibold text-white"
           >
             <Plus className="h-4 w-4" /> Add Delivery Worker
           </button>
         </div>
 
         {showAdd && (
-          <form onSubmit={handleCreateWorker} className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4">
+          <form onSubmit={handleCreateWorker} className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
             <h2 className="text-sm font-bold">New Delivery Personnel Account</h2>
             {err && <div className="text-xs text-red-700">{err}</div>}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -95,7 +95,7 @@ export default function AdminDeliveryPage() {
               <input value={vehicle} onChange={(e) => setVehicle(e.target.value)} placeholder="Vehicle Type" className="rounded-xl border px-3 py-2 text-xs" />
               <input value={plate} onChange={(e) => setPlate(e.target.value)} placeholder="Plate Number" className="rounded-xl border px-3 py-2 text-xs" />
               <input value={area} onChange={(e) => setArea(e.target.value)} placeholder="Assigned Area (e.g. Bole)" className="sm:col-span-2 rounded-xl border px-3 py-2 text-xs" />
-              <button type="submit" className="rounded-xl bg-[#161514] text-white text-xs font-semibold py-2">Create Worker</button>
+              <button type="submit" className="rounded-xl bg-[#231e19] text-white text-xs font-semibold py-2">Create Worker</button>
             </div>
           </form>
         )}
@@ -103,15 +103,15 @@ export default function AdminDeliveryPage() {
         {/* Fleet Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {workers.map((w) => (
-            <div key={w.id} className="rounded-2xl border border-[#e5e1d8] bg-white p-5 space-y-3">
+            <div key={w.id} className="rounded-2xl border border-[#dfd3c5] bg-white p-5 space-y-3">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-[#faf8f4] border flex items-center justify-center">
-                    <Truck className="h-4 w-4 text-[#b87d4b]" />
+                  <div className="h-9 w-9 rounded-xl bg-[#faf5ef] border flex items-center justify-center">
+                    <Truck className="h-4 w-4 text-[#8d7b67]" />
                   </div>
                   <div>
                     <p className="font-bold text-sm">{w.user.full_name}</p>
-                    <p className="text-xs text-[#68645c]">{w.phone_number}</p>
+                    <p className="text-xs text-[#706256]">{w.phone_number}</p>
                   </div>
                 </div>
                 <button
@@ -129,22 +129,22 @@ export default function AdminDeliveryPage() {
                 <p>Area: {w.assigned_area || "General"}</p>
               </div>
               <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#f2efe8] text-center text-xs">
-                <div><p className="font-bold">{w.total_deliveries}</p><p className="text-[10px] text-[#68645c]">Total</p></div>
-                <div><p className="font-bold text-emerald-700">{w.successful_deliveries}</p><p className="text-[10px] text-[#68645c]">Success</p></div>
-                <div><p className="font-bold text-red-700">{w.failed_deliveries}</p><p className="text-[10px] text-[#68645c]">Failed</p></div>
+                <div><p className="font-bold">{w.total_deliveries}</p><p className="text-[10px] text-[#706256]">Total</p></div>
+                <div><p className="font-bold text-emerald-700">{w.successful_deliveries}</p><p className="text-[10px] text-[#706256]">Success</p></div>
+                <div><p className="font-bold text-red-700">{w.failed_deliveries}</p><p className="text-[10px] text-[#706256]">Failed</p></div>
               </div>
             </div>
           ))}
         </div>
 
         {/* All Deliveries Table */}
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#e5e1d8]">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#68645c]">Recent Delivery Assignments</h2>
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#dfd3c5]">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#706256]">Recent Delivery Assignments</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#faf8f4] border-b text-[11px] uppercase text-[#68645c]">
+              <thead className="bg-[#faf5ef] border-b text-[11px] uppercase text-[#706256]">
                 <tr>
                   <th className="px-4 py-3">Order</th>
                   <th className="px-4 py-3">Courier</th>
@@ -165,7 +165,7 @@ export default function AdminDeliveryPage() {
                     <td className="px-4 py-3 font-semibold">{formatETB(d.total_etb)}</td>
                     <td className="px-4 py-3 uppercase font-semibold">{d.status.replace(/_/g, " ")}</td>
                     <td className="px-4 py-3">
-                      <Link href={`/admin/orders/${d.order_id}`} className="text-[#b87d4b] font-semibold hover:underline">
+                      <Link href={`/admin/orders/${d.order_id}`} className="text-[#8d7b67] font-semibold hover:underline">
                         Open Order
                       </Link>
                     </td>

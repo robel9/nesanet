@@ -125,6 +125,7 @@ class ChangePasswordView(APIView):
 class AddressViewSet(viewsets.ModelViewSet):
     serializer_class = AddressSerializer
     permission_classes = [IsAuthenticated]
+    pagination_class = None
 
     def get_queryset(self):
         return Address.objects.filter(user=self.request.user)

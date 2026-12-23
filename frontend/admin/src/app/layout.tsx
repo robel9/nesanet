@@ -10,14 +10,14 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nesanet Studio | Admin & Store Management",
-  description: "Centralized e-commerce, order confirmation, inventory, staff RBAC, and delivery operations.",
+  title: "NITSU SHAPEWEAR | Admin & Store Management",
+  description: "Centralized e-commerce, order confirmation, inventory, staff RBAC, and delivery operations for NITSU Shapewear.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={sans.variable}>
-      <body className="min-h-screen bg-[#f6f5f2] text-[#141413]">
+      <body className="min-h-screen bg-[#faf5ef] text-[#1e1915]">
         <AdminAuthProvider>{children}</AdminAuthProvider>
       </body>
     </html>

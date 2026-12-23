@@ -65,10 +65,10 @@ export default function AdminSettingsPage() {
       <form onSubmit={handleSave} className="max-w-4xl space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Super Admin Configuration</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#8d7b67] font-semibold">Super Admin Configuration</p>
             <h1 className="text-2xl font-bold">Store Settings & Brand Identity</h1>
           </div>
-          <button type="submit" className="rounded-xl bg-[#161514] px-6 py-2.5 text-xs font-semibold text-white">
+          <button type="submit" className="rounded-xl bg-[#231e19] px-6 py-2.5 text-xs font-semibold text-white">
             Save Settings
           </button>
         </div>
@@ -76,8 +76,8 @@ export default function AdminSettingsPage() {
         {saved && <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900">{saved}</div>}
         {err && <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-900">{err}</div>}
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#68645c]">Brand & Influencer Profile</h2>
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#706256]">Brand & Influencer Profile</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div><label className="block font-semibold mb-1">Store Name</label><input value={form.store_name} onChange={(e) => setForm({ ...form, store_name: e.target.value })} className="w-full rounded-xl border px-3 py-2" /></div>
             <div><label className="block font-semibold mb-1">Influencer Name</label><input value={form.influencer_name} onChange={(e) => setForm({ ...form, influencer_name: e.target.value })} className="w-full rounded-xl border px-3 py-2" /></div>
@@ -88,8 +88,8 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#68645c]">Contact, Social & Delivery Fees (ETB)</h2>
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#706256]">Contact, Social & Delivery Fees (ETB)</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div><label className="block font-semibold mb-1">Store Phone</label><input value={form.store_phone} onChange={(e) => setForm({ ...form, store_phone: e.target.value })} className="w-full rounded-xl border px-3 py-2" /></div>
             <div><label className="block font-semibold mb-1">WhatsApp</label><input value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} className="w-full rounded-xl border px-3 py-2" /></div>
@@ -101,8 +101,8 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-6 space-y-4 text-xs">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#68645c]">Delivery Areas & Homepage Banners (JSON)</h2>
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-6 space-y-4 text-xs">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#706256]">Delivery Areas & Homepage Banners (JSON)</h2>
           <div>
             <label className="block font-semibold mb-1">Supported Delivery Areas</label>
             <textarea rows={5} value={areasJson} onChange={(e) => setAreasJson(e.target.value)} className="w-full font-mono rounded-xl border p-3" />

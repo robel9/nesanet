@@ -37,25 +37,25 @@ export default function AdminOrdersPage() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Order Workflow</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#8d7b67] font-semibold">Order Workflow</p>
             <h1 className="text-2xl font-bold">Orders Management</h1>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-6 relative">
-            <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68645c]" />
+            <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#706256]" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search order #, customer name, or phone..."
-              className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] pl-10 pr-4 py-2 text-sm"
+              className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] pl-10 pr-4 py-2 text-sm"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="sm:col-span-3 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-3 py-2 text-sm"
+            className="sm:col-span-3 rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-3 py-2 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="placed">Order placed</option>
@@ -74,7 +74,7 @@ export default function AdminOrdersPage() {
           <select
             value={paymentFilter}
             onChange={(e) => setPaymentFilter(e.target.value)}
-            className="sm:col-span-3 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] px-3 py-2 text-sm"
+            className="sm:col-span-3 rounded-xl border border-[#c8b7a7] bg-[#faf5ef] px-3 py-2 text-sm"
           >
             <option value="">All Payments</option>
             <option value="cod">Cash on Delivery</option>
@@ -82,10 +82,10 @@ export default function AdminOrdersPage() {
           </select>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white overflow-hidden">
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#faf8f4] border-b border-[#e5e1d8] text-[11px] uppercase tracking-wider text-[#68645c]">
+              <thead className="bg-[#faf5ef] border-b border-[#dfd3c5] text-[11px] uppercase tracking-wider text-[#706256]">
                 <tr>
                   <th className="px-4 py-3">Order ID</th>
                   <th className="px-4 py-3">Customer</th>
@@ -102,30 +102,30 @@ export default function AdminOrdersPage() {
               </thead>
               <tbody className="divide-y divide-[#f2efe8]">
                 {loading ? (
-                  <tr><td colSpan={11} className="px-4 py-10 text-center text-[#68645c]">Loading orders...</td></tr>
+                  <tr><td colSpan={11} className="px-4 py-10 text-center text-[#706256]">Loading orders...</td></tr>
                 ) : orders.length === 0 ? (
-                  <tr><td colSpan={11} className="px-4 py-10 text-center text-[#68645c]">No orders found.</td></tr>
+                  <tr><td colSpan={11} className="px-4 py-10 text-center text-[#706256]">No orders found.</td></tr>
                 ) : (
                   orders.map((o) => (
-                    <tr key={o.id} className="hover:bg-[#faf8f4]">
+                    <tr key={o.id} className="hover:bg-[#faf5ef]">
                       <td className="px-4 py-3 font-mono font-bold">{o.order_number}</td>
                       <td className="px-4 py-3 font-medium">{o.customer_name}</td>
                       <td className="px-4 py-3">{o.customer_phone}</td>
                       <td className="px-4 py-3 max-w-[180px] truncate">{o.items_summary}</td>
                       <td className="px-4 py-3 font-semibold">{formatETB(o.total_etb)}</td>
                       <td className="px-4 py-3 uppercase">{o.payment_method.replace("_", " ")}</td>
-                      <td className="px-4 py-3 text-[#68645c]">{new Date(o.created_at).toLocaleDateString()}</td>
+                      <td className="px-4 py-3 text-[#706256]">{new Date(o.created_at).toLocaleDateString()}</td>
                       <td className="px-4 py-3">
-                        <span className="inline-block rounded-full bg-[#161514] text-white px-2.5 py-0.5 text-[10px] font-semibold">
+                        <span className="inline-block rounded-full bg-[#231e19] text-white px-2.5 py-0.5 text-[10px] font-semibold">
                           {o.status_display}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-[#68645c]">{o.assigned_worker_name || "—"}</td>
-                      <td className="px-4 py-3 text-[#68645c]">{o.assigned_delivery_worker_name || "—"}</td>
+                      <td className="px-4 py-3 text-[#706256]">{o.assigned_worker_name || "—"}</td>
+                      <td className="px-4 py-3 text-[#706256]">{o.assigned_delivery_worker_name || "—"}</td>
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/admin/orders/${o.id}`}
-                          className="rounded-lg bg-[#161514] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#b87d4b]"
+                          className="rounded-lg bg-[#231e19] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#8d7b67]"
                         >
                           Manage
                         </Link>

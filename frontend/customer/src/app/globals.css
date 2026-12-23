@@ -1,12 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #faf8f4;
+  --bg: #faf5ef;
   --surface: #ffffff;
-  --ink: #141413;
-  --muted: #6e6a63;
-  --border: #e6e0d6;
-  --accent: #b87d4b;
+  --champagne: #f0dec8;
+  --stone: #c8b7a7;
+  --taupe: #a5907d;
+  --umber: #8d7b67;
+  --ink: #1e1915;
+  --muted: #706256;
+  --border: #dfd3c5;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -14,8 +22,17 @@ body {
   color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, .font-serif-display {
   font-family: var(--font-serif), Georgia, serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

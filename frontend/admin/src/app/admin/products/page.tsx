@@ -35,33 +35,33 @@ export default function AdminProductsPage() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#b87d4b] font-semibold">Catalog & Inventory</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#8d7b67] font-semibold">Catalog & Inventory</p>
             <h1 className="text-2xl font-bold">Products</h1>
           </div>
           <Link
             href="/admin/products/create"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#161514] px-4 py-2.5 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#231e19] px-4 py-2.5 text-xs font-semibold text-white"
           >
             <Plus className="h-4 w-4" /> Create Product
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white p-4">
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white p-4">
           <div className="relative max-w-md">
-            <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68645c]" />
+            <Search className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#706256]" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by product name or SKU..."
-              className="w-full rounded-xl border border-[#d6cfc2] bg-[#faf8f4] pl-10 pr-4 py-2 text-sm"
+              className="w-full rounded-xl border border-[#c8b7a7] bg-[#faf5ef] pl-10 pr-4 py-2 text-sm"
             />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e5e1d8] bg-white overflow-hidden">
+        <div className="rounded-2xl border border-[#dfd3c5] bg-white overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#faf8f4] border-b border-[#e5e1d8] text-[11px] uppercase tracking-wider text-[#68645c]">
+              <thead className="bg-[#faf5ef] border-b border-[#dfd3c5] text-[11px] uppercase tracking-wider text-[#706256]">
                 <tr>
                   <th className="px-4 py-3">Product</th>
                   <th className="px-4 py-3">SKU</th>
@@ -74,21 +74,21 @@ export default function AdminProductsPage() {
               </thead>
               <tbody className="divide-y divide-[#f2efe8]">
                 {loading ? (
-                  <tr><td colSpan={7} className="px-4 py-10 text-center text-[#68645c]">Loading products...</td></tr>
+                  <tr><td colSpan={7} className="px-4 py-10 text-center text-[#706256]">Loading products...</td></tr>
                 ) : products.length === 0 ? (
-                  <tr><td colSpan={7} className="px-4 py-10 text-center text-[#68645c]">No products found.</td></tr>
+                  <tr><td colSpan={7} className="px-4 py-10 text-center text-[#706256]">No products found.</td></tr>
                 ) : (
                   products.map((p) => (
-                    <tr key={p.id} className="hover:bg-[#faf8f4]">
+                    <tr key={p.id} className="hover:bg-[#faf5ef]">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="h-11 w-9 rounded-lg bg-[#efece6] overflow-hidden shrink-0">
+                          <div className="h-11 w-9 rounded-lg bg-[#f0dec8] overflow-hidden shrink-0">
                             {p.primary_image && <img src={mediaUrl(p.primary_image)} alt={p.name} className="h-full w-full object-cover" />}
                           </div>
                           <div>
                             <p className="font-semibold text-sm">{p.name}</p>
                             <div className="flex gap-1.5 mt-0.5 text-[10px]">
-                              {p.is_featured && <span className="text-[#b87d4b] font-semibold">Featured</span>}
+                              {p.is_featured && <span className="text-[#8d7b67] font-semibold">Featured</span>}
                               {p.is_new_arrival && <span className="text-emerald-700 font-semibold">New</span>}
                             </div>
                           </div>
@@ -103,7 +103,7 @@ export default function AdminProductsPage() {
                         )}
                       </td>
                       <td className="px-4 py-3">
-                        <span className={`font-bold ${p.total_available_stock <= 5 ? "text-amber-700" : "text-[#141413]"}`}>
+                        <span className={`font-bold ${p.total_available_stock <= 5 ? "text-amber-700" : "text-[#1e1915]"}`}>
                           {p.total_available_stock} units
                         </span>
                       </td>
@@ -117,7 +117,7 @@ export default function AdminProductsPage() {
                       <td className="px-4 py-3 text-right space-x-2">
                         <Link
                           href={`/admin/products/${p.id}/edit`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#d6cfc2] px-2.5 py-1.5 font-semibold hover:border-[#141413]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#c8b7a7] px-2.5 py-1.5 font-semibold hover:border-[#1e1915]"
                         >
                           <Edit className="h-3 w-3" /> Edit
                         </Link>
